@@ -1,0 +1,40 @@
+class Solution {
+    public double findMaxAverage(int[] nums, int k) {
+      
+        int windowLeft = 0;
+		int windowSum = 0;
+		int maxSum = Integer.MIN_VALUE;
+		
+//		{ 10, 20, 30, 4, 6, 11 };
+//		R - L + 1
+		for(int windowRight = 0; 
+				windowRight < nums.length;
+				windowRight++)
+		{
+			windowSum = windowSum + nums[windowRight];		
+			
+			if(windowRight - windowLeft + 1 == k)
+			{
+				maxSum = Math.max(windowSum, maxSum);
+			}
+			
+			if(windowRight - windowLeft + 1 > k)
+			{
+				
+				
+				windowSum = windowSum - nums[windowLeft];
+				windowLeft++;
+				
+				maxSum = Math.max(windowSum, maxSum);
+				
+				
+				
+			}
+		}
+		
+        // float ==> 12.345346 ==> 12.34 or 12.00
+        // double ==> 12.345346
+		return (double)maxSum / k;
+
+    }
+}
